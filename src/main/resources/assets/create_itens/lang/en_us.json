@@ -1,0 +1,23 @@
+{
+  "item.create_itens.designer_kit": "Creation Kit",
+  "item.create_itens.created_pickaxe": "Created Pickaxe",
+  "item.create_itens.created_axe": "Created Axe",
+  "item.create_itens.created_shovel": "Created Shovel",
+  "item.create_itens.created_hoe": "Created Hoe",
+  "item.create_itens.created_sword": "Created Sword",
+  "base_type.create_itens.pickaxe": "Pickaxe",
+  "base_type.create_itens.axe": "Axe",
+  "base_type.create_itens.shovel": "Shovel",
+  "base_type.create_itens.hoe": "Hoe",
+  "base_type.create_itens.sword": "Sword",
+  "screen.create_itens.designer": "Item Creator",
+  "screen.create_itens.type": "Type: %s",
+  "screen.create_itens.hint": "Draw 16x16. Rarity is rolled when creating.",
+  "button.create_itens.create": "Create item",
+  "button.create_itens.clear": "Clear",
+  "tooltip.create_itens.rarity": "Rarity: %s/10",
+  "tooltip.create_itens.ability.haste": "Haste III (rarity 3+)",
+  "tooltip.create_itens.ability.area": "Break 4x4 (rarity 5+)",
+  "tooltip.create_itens.ability.fire": "Fire on attack (rarity 7+)",
+  "message.create_itens.created": "%s created with rarity %s!"
+}
