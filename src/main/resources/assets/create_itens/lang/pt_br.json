@@ -1,0 +1,23 @@
+{
+  "item.create_itens.designer_kit": "Kit de Criação",
+  "item.create_itens.created_pickaxe": "Picareta Criada",
+  "item.create_itens.created_axe": "Machado Criado",
+  "item.create_itens.created_shovel": "Pá Criada",
+  "item.create_itens.created_hoe": "Enxada Criada",
+  "item.create_itens.created_sword": "Espada Criada",
+  "base_type.create_itens.pickaxe": "Picareta",
+  "base_type.create_itens.axe": "Machado",
+  "base_type.create_itens.shovel": "Pá",
+  "base_type.create_itens.hoe": "Enxada",
+  "base_type.create_itens.sword": "Espada",
+  "screen.create_itens.designer": "Criador de Itens",
+  "screen.create_itens.type": "Tipo: %s",
+  "screen.create_itens.hint": "Desenhe 16x16. A raridade será sorteada ao criar.",
+  "button.create_itens.create": "Criar item",
+  "button.create_itens.clear": "Limpar",
+  "tooltip.create_itens.rarity": "Raridade: %s/10",
+  "tooltip.create_itens.ability.haste": "Pressa III (raridade 3+)",
+  "tooltip.create_itens.ability.area": "Quebrar 4x4 (raridade 5+)",
+  "tooltip.create_itens.ability.fire": "Fogo no ataque (raridade 7+)",
+  "message.create_itens.created": "%s criado com raridade %s!"
+}
