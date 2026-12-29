@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -53,6 +54,12 @@ public final class CreatedItemTextures {
         texture.upload();
         CACHED_PIXELS.put(id, pixels.clone());
         return location;
+    }
+
+    public static ResourceLocation getFallback(ItemStack stack) {
+        ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        String path = itemId == null ? "created_pickaxe" : itemId.getPath();
+        return ResourceLocation.fromNamespaceAndPath(CreateItens.MOD_ID, "item/" + path);
     }
 
     private static int argbToAbgr(int color) {
