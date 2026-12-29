@@ -7,7 +7,7 @@ Mod para Minecraft 1.20.1 Forge que permite criar ferramentas com texturas desen
 1. Crie o **Kit de Criação** com papel, graveto e corante preto, ou obtenha-o na aba criativa.
 2. Clique com o botão direito para abrir o editor.
 3. Escolha o tipo da ferramenta no botão de tipo.
-4. Desenhe usando a paleta ou abra o **Seletor de cores** para escolher cores com degradê real. O círculo e o seletor mantêm o formato pixelado.
+4. Desenhe usando a paleta ou abra o **Seletor de cores** para escolher cores com degradê real. Use o botão com o **ícone de borracha** para apagar pixels. O círculo e o seletor mantêm o formato pixelado.
 5. Clique em **Criar item** para girar a roleta de raridade.
 6. Quando a roleta parar, escolha uma habilidade disponível no menu.
 
