@@ -8,15 +8,17 @@ Mod para Minecraft 1.20.1 Forge que permite criar ferramentas com texturas desen
 2. Clique com o botão direito para abrir o editor.
 3. Escolha o tipo da ferramenta no botão de tipo.
 4. Desenhe usando a paleta. A primeira cor da paleta apaga pixels.
-5. Clique em **Criar item**. O servidor sorteia a raridade e entrega a ferramenta.
+5. Clique em **Criar item** para girar a roleta de raridade.
+6. Quando a roleta parar, escolha uma habilidade disponível no menu.
 
-O desenho e a raridade ficam salvos no NBT do item. A textura personalizada é renderizada pelo cliente.
+O desenho, a raridade e a habilidade selecionada ficam salvos no NBT do item. A textura personalizada é renderizada pelo cliente.
 
 ## Habilidades
 
-- Raridade 3+: **Pressa III** por 10 segundos ao quebrar blocos.
-- Raridade 5+: quebrar uma área **4×4** do mesmo bloco, exceto enquanto agacha.
-- Raridade 7+: ataques incendiários.
+- O menu lista **20 habilidades**, mas apenas as compatíveis com o item e a raridade podem ser selecionadas.
+- Com **raridade 1**, há apenas **3 habilidades nível 1** disponíveis.
+- O **roxo** da roleta pode resultar em **raridade 8, 9 ou 10**.
+- **Aspecto Flamejante** é exclusivo de espadas e exige raridade 4 ou maior.
 - Raridades maiores também aumentam dano, velocidade de mineração e durabilidade.
 
 ## Build
