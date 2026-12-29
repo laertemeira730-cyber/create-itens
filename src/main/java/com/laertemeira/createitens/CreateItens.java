@@ -1,7 +1,9 @@
 package com.laertemeira.createitens;
 
+import com.laertemeira.createitens.events.CreatedItemEvents;
 import com.laertemeira.createitens.network.ModNetwork;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -13,6 +15,7 @@ public final class CreateItens {
     public CreateItens() {
         ModItems.ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModNetwork.register();
+        MinecraftForge.EVENT_BUS.addListener(CreatedItemEvents::onBreak);
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::addCreativeTabItems);
     }
 
