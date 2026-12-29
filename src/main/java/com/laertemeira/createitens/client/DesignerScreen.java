@@ -31,19 +31,22 @@ public class DesignerScreen extends Screen {
 
     @Override
     protected void init() {
-        int available = Math.max(160, Math.min(320, height - 170));
-        cellSize = Math.max(10, Math.min(20, available / SIZE));
+        int available = Math.max(128, Math.min(256, height - 190));
+        cellSize = Math.max(8, Math.min(16, available / SIZE));
         int gridSize = cellSize * SIZE;
         gridX = (width - gridSize) / 2;
-        gridY = 78;
+        gridY = 96;
         paletteX = (width - PALETTE.length * 18) / 2;
-        paletteY = 52;
+        paletteY = 70;
 
         addRenderableWidget(Button.builder(typeName(), button -> {
                     type = BaseType.values()[(type.ordinal() + 1) % BaseType.values().length];
                     button.setMessage(typeName());
                 })
                 .bounds(width / 2 - 100, 26, 200, 20)
+                .build());
+        addRenderableWidget(Button.builder(Component.translatable("button.create_itens.color_picker"), button -> openColorPicker())
+                .bounds(width / 2 - 100, 48, 200, 16)
                 .build());
         addRenderableWidget(Button.builder(Component.translatable("button.create_itens.create"), button -> create())
                 .bounds(width / 2 - 150, gridY + gridSize + 8, 145, 20)
@@ -108,6 +111,12 @@ public class DesignerScreen extends Screen {
 
     private Component typeName() {
         return Component.translatable("screen.create_itens.type", type.getDisplayName());
+    }
+
+    private void openColorPicker() {
+        if (minecraft != null) {
+            minecraft.setScreen(new ColorPickerScreen(selectedColor, this, color -> selectedColor = color));
+        }
     }
 
     private void create() {
