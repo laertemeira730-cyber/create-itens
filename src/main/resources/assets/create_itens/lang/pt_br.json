@@ -21,6 +21,7 @@
   "screen.create_itens.skill_context": "Item: %s | Raridade: %s",
   "button.create_itens.create": "Criar item",
   "button.create_itens.color_picker": "Seletor de cores",
+  "button.create_itens.eraser": "Borracha",
   "button.create_itens.use_color": "Usar cor",
   "button.create_itens.clear": "Limpar",
   "button.create_itens.confirm_skill": "Confirmar habilidade",

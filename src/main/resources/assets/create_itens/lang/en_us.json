@@ -21,6 +21,7 @@
   "screen.create_itens.skill_context": "Item: %s | Rarity: %s",
   "button.create_itens.create": "Create item",
   "button.create_itens.color_picker": "Color picker",
+  "button.create_itens.eraser": "Eraser",
   "button.create_itens.use_color": "Use color",
   "button.create_itens.clear": "Clear",
   "button.create_itens.confirm_skill": "Confirm skill",

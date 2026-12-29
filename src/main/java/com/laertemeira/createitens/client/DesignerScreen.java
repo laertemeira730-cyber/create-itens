@@ -3,13 +3,16 @@ package com.laertemeira.createitens.client;
 import com.laertemeira.createitens.item.BaseType;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Arrays;
 
 public class DesignerScreen extends Screen {
     private static final int SIZE = 16;
+    private static final ResourceLocation ERASER_TEXTURE = ResourceLocation.fromNamespaceAndPath("create_itens", "textures/gui/eraser.png");
     private static final int[] PALETTE = {
             0x00000000, 0xFF000000, 0xFFFFFFFF, 0xFFE74C3C, 0xFFE67E22,
             0xFFF1C40F, 0xFF2ECC71, 0xFF3498DB, 0xFF9B59B6, 0xFF7F8C8D
@@ -19,6 +22,8 @@ public class DesignerScreen extends Screen {
     private BaseType type = BaseType.PICKAXE;
     private int selectedColor = PALETTE[1];
     private boolean painting;
+    private boolean erasing;
+    private ImageButton eraserButton;
     private int gridX;
     private int gridY;
     private int cellSize;
@@ -48,6 +53,21 @@ public class DesignerScreen extends Screen {
         addRenderableWidget(Button.builder(Component.translatable("button.create_itens.color_picker"), button -> openColorPicker())
                 .bounds(width / 2 - 100, 48, 200, 16)
                 .build());
+        eraserButton = new ImageButton(
+                paletteX - 26,
+                paletteY,
+                20,
+                20,
+                0,
+                0,
+                0,
+                ERASER_TEXTURE,
+                20,
+                20,
+                button -> erasing = !erasing,
+                Component.translatable("button.create_itens.eraser")
+        );
+        addRenderableWidget(eraserButton);
         addRenderableWidget(Button.builder(Component.translatable("button.create_itens.create"), button -> create())
                 .bounds(width / 2 - 150, gridY + gridSize + 8, 145, 20)
                 .build());
@@ -63,6 +83,15 @@ public class DesignerScreen extends Screen {
         drawPalette(graphics);
         drawGrid(graphics, mouseX, mouseY);
         super.render(graphics, mouseX, mouseY, partialTick);
+        if (erasing && eraserButton != null) {
+            graphics.renderOutline(
+                    eraserButton.getX() - 1,
+                    eraserButton.getY() - 1,
+                    eraserButton.getWidth() + 2,
+                    eraserButton.getHeight() + 2,
+                    0xFFFF00
+            );
+        }
         graphics.drawCenteredString(
                 font,
                 Component.translatable("screen.create_itens.hint"),
@@ -77,7 +106,12 @@ public class DesignerScreen extends Screen {
         if (button == 0) {
             int paletteIndex = paletteIndex(mouseX, mouseY);
             if (paletteIndex >= 0) {
-                selectedColor = PALETTE[paletteIndex];
+                if (paletteIndex == 0) {
+                    erasing = true;
+                } else {
+                    erasing = false;
+                    selectedColor = PALETTE[paletteIndex];
+                }
                 return true;
             }
             if (isInGrid(mouseX, mouseY)) {
@@ -115,7 +149,10 @@ public class DesignerScreen extends Screen {
 
     private void openColorPicker() {
         if (minecraft != null) {
-            minecraft.setScreen(new ColorPickerScreen(selectedColor, this, color -> selectedColor = color));
+            minecraft.setScreen(new ColorPickerScreen(selectedColor, this, color -> {
+                selectedColor = color;
+                erasing = false;
+            }));
         }
     }
 
@@ -131,7 +168,7 @@ public class DesignerScreen extends Screen {
             int x = paletteX + index * 18;
             int color = PALETTE[index] == 0 ? 0xFF404040 : PALETTE[index];
             graphics.fill(x, paletteY, x + 16, paletteY + 16, color);
-            if (PALETTE[index] == selectedColor) {
+            if (!erasing && PALETTE[index] == selectedColor) {
                 graphics.renderOutline(x - 1, paletteY - 1, 18, 18, 0xFFFFFFFF);
             }
         }
@@ -189,6 +226,6 @@ public class DesignerScreen extends Screen {
     private void paint(double mouseX, double mouseY) {
         int x = (int) ((mouseX - gridX) / cellSize);
         int y = (int) ((mouseY - gridY) / cellSize);
-        pixels[y * SIZE + x] = selectedColor;
+        pixels[y * SIZE + x] = erasing ? 0 : selectedColor;
     }
 }
