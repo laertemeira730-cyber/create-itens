@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "create_itens:item/created_base",
   "textures": {
-    "layer0": "create_itens:item/created_hoe"
+    "layer0": "create_itens:item/created_hoe",
+    "particle": "create_itens:item/created_hoe"
   }
 }

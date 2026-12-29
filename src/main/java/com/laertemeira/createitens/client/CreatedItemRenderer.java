@@ -28,18 +28,17 @@ public class CreatedItemRenderer extends BlockEntityWithoutLevelRenderer {
             int packedLight,
             int packedOverlay
     ) {
-        if (CreatedItemData.getPixels(stack).length != CreatedItemData.PIXEL_COUNT) {
-            super.renderByItem(stack, displayContext, poseStack, bufferSource, packedLight, packedOverlay);
-            return;
-        }
-        ResourceLocation texture = CreatedItemTextures.get(stack);
+        int[] pixels = CreatedItemData.getPixels(stack);
+        ResourceLocation texture = pixels.length == CreatedItemData.PIXEL_COUNT
+                ? CreatedItemTextures.get(stack)
+                : CreatedItemTextures.getFallback(stack);
         VertexConsumer vertices = bufferSource.getBuffer(RenderType.entityCutoutNoCull(texture));
         Matrix4f matrix = poseStack.last().pose();
         Matrix3f normal = poseStack.last().normal();
-        vertex(vertices, matrix, normal, -0.5F, -0.5F, 0.0F, 0.0F, 0.0F, packedLight, packedOverlay);
-        vertex(vertices, matrix, normal, 0.5F, -0.5F, 0.0F, 1.0F, 0.0F, packedLight, packedOverlay);
-        vertex(vertices, matrix, normal, 0.5F, 0.5F, 0.0F, 1.0F, 1.0F, packedLight, packedOverlay);
-        vertex(vertices, matrix, normal, -0.5F, 0.5F, 0.0F, 0.0F, 1.0F, packedLight, packedOverlay);
+        vertex(vertices, matrix, normal, 0.0F, 0.0F, 0.5F, 0.0F, 1.0F, packedLight, packedOverlay);
+        vertex(vertices, matrix, normal, 1.0F, 0.0F, 0.5F, 1.0F, 1.0F, packedLight, packedOverlay);
+        vertex(vertices, matrix, normal, 1.0F, 1.0F, 0.5F, 1.0F, 0.0F, packedLight, packedOverlay);
+        vertex(vertices, matrix, normal, 0.0F, 1.0F, 0.5F, 0.0F, 0.0F, packedLight, packedOverlay);
     }
 
     private static void vertex(
