@@ -68,6 +68,10 @@ public enum Skill {
         return Component.translatable("skill.create_itens." + id);
     }
 
+    public Component getDescription() {
+        return Component.translatable("skill.create_itens." + id + ".description");
+    }
+
     public String getAllowedTypesLabel() {
         return allowedTypes.stream().map(BaseType::getId).collect(Collectors.joining(", "));
     }
