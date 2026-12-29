@@ -14,7 +14,7 @@ public class DesignerScreen extends Screen {
     private static final int SIZE = 16;
     private static final ResourceLocation ERASER_TEXTURE = ResourceLocation.fromNamespaceAndPath("create_itens", "textures/gui/eraser.png");
     private static final int[] PALETTE = {
-            0x00000000, 0xFF000000, 0xFFFFFFFF, 0xFFE74C3C, 0xFFE67E22,
+            0xFF000000, 0xFFFFFFFF, 0xFFE74C3C, 0xFFE67E22,
             0xFFF1C40F, 0xFF2ECC71, 0xFF3498DB, 0xFF9B59B6, 0xFF7F8C8D
     };
 
@@ -54,16 +54,16 @@ public class DesignerScreen extends Screen {
                 .bounds(width / 2 - 100, 48, 200, 16)
                 .build());
         eraserButton = new ImageButton(
-                paletteX - 26,
-                paletteY,
-                20,
-                20,
+                paletteX - 36,
+                paletteY - 6,
+                30,
+                30,
                 0,
                 0,
                 0,
                 ERASER_TEXTURE,
-                20,
-                20,
+                30,
+                30,
                 button -> erasing = !erasing,
                 Component.translatable("button.create_itens.eraser")
         );
@@ -106,12 +106,8 @@ public class DesignerScreen extends Screen {
         if (button == 0) {
             int paletteIndex = paletteIndex(mouseX, mouseY);
             if (paletteIndex >= 0) {
-                if (paletteIndex == 0) {
-                    erasing = true;
-                } else {
-                    erasing = false;
-                    selectedColor = PALETTE[paletteIndex];
-                }
+                erasing = false;
+                selectedColor = PALETTE[paletteIndex];
                 return true;
             }
             if (isInGrid(mouseX, mouseY)) {
@@ -166,7 +162,7 @@ public class DesignerScreen extends Screen {
     private void drawPalette(GuiGraphics graphics) {
         for (int index = 0; index < PALETTE.length; index++) {
             int x = paletteX + index * 18;
-            int color = PALETTE[index] == 0 ? 0xFF404040 : PALETTE[index];
+            int color = PALETTE[index];
             graphics.fill(x, paletteY, x + 16, paletteY + 16, color);
             if (!erasing && PALETTE[index] == selectedColor) {
                 graphics.renderOutline(x - 1, paletteY - 1, 18, 18, 0xFFFFFFFF);
