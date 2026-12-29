@@ -50,6 +50,7 @@
   "tooltip.create_itens.rarity": "Rarity: %s/10",
   "tooltip.create_itens.selected_skill": "Skill: %s",
   "tooltip.create_itens.skill_level": "Skill level: %s",
+  "tooltip.create_itens.ore_bonus": "Chance to drop a bonus gem when breaking ores",
   "tooltip.create_itens.ability.haste": "Haste III (rarity 3+)",
   "tooltip.create_itens.ability.area": "Break 4x4 (rarity 5+)",
   "tooltip.create_itens.ability.fire": "Fire on attack (rarity 7+)",

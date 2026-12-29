@@ -50,6 +50,7 @@
   "tooltip.create_itens.rarity": "Raridade: %s/10",
   "tooltip.create_itens.selected_skill": "Habilidade: %s",
   "tooltip.create_itens.skill_level": "Nível da habilidade: %s",
+  "tooltip.create_itens.ore_bonus": "Chance de dropar uma gema extra ao quebrar minérios",
   "tooltip.create_itens.ability.haste": "Pressa III (raridade 3+)",
   "tooltip.create_itens.ability.area": "Quebrar 4x4 (raridade 5+)",
   "tooltip.create_itens.ability.fire": "Fogo no ataque (raridade 7+)",

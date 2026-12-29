@@ -19,6 +19,7 @@ O desenho, a raridade e a habilidade selecionada ficam salvos no NBT do item. A 
 - Com **raridade 1**, há apenas **3 habilidades nível 1** disponíveis.
 - O **roxo** da roleta pode resultar em **raridade 8, 9 ou 10**.
 - **Aspecto Flamejante** é exclusivo de espadas e exige raridade 4 ou maior.
+- **Cortador de Gemas** dá chance de dropar uma gema extra — diamante, esmeralda, redstone ou ametista — ao quebrar minérios.
 - Raridades maiores também aumentam dano, velocidade de mineração e durabilidade.
 
 ## Build

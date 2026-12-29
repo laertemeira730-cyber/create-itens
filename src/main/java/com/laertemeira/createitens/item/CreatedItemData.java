@@ -160,6 +160,9 @@ public final class CreatedItemData {
         getSkill(stack).ifPresent(skill -> {
             tooltip.add(Component.translatable("tooltip.create_itens.selected_skill", skill.getDisplayName()).withStyle(ChatFormatting.GREEN));
             tooltip.add(Component.translatable("tooltip.create_itens.skill_level", skill.getLevel()).withStyle(ChatFormatting.GRAY));
+            if (skill.getEffect() == Skill.Effect.ORE_DROPS) {
+                tooltip.add(Component.translatable("tooltip.create_itens.ore_bonus").withStyle(ChatFormatting.AQUA));
+            }
         });
     }
 
