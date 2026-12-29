@@ -1,8 +1,6 @@
 package com.laertemeira.createitens.client;
 
 import com.laertemeira.createitens.item.BaseType;
-import com.laertemeira.createitens.network.CreateItemPacket;
-import com.laertemeira.createitens.network.ModNetwork;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -113,7 +111,7 @@ public class DesignerScreen extends Screen {
     }
 
     private void create() {
-        ModNetwork.CHANNEL.sendToServer(new CreateItemPacket(type.getId(), pixels.clone()));
+        CreatedItemClient.startCreation(type, pixels);
         if (minecraft != null) {
             minecraft.setScreen(null);
         }

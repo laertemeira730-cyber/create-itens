@@ -3,13 +3,12 @@ package com.laertemeira.createitens.network;
 import com.laertemeira.createitens.ModItems;
 import com.laertemeira.createitens.item.BaseType;
 import com.laertemeira.createitens.item.CreatedItemData;
+import com.laertemeira.createitens.item.RarityWheel;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.PacketDistributor;
 
-import java.util.UUID;
 import java.util.function.Supplier;
 
 public record CreateItemPacket(String typeId, int[] pixels) {
@@ -33,14 +32,11 @@ public record CreateItemPacket(String typeId, int[] pixels) {
             if (type == null || packet.pixels.length != CreatedItemData.PIXEL_COUNT) {
                 return;
             }
-            int rarity = player.getRandom().nextInt(10) + 1;
-            ItemStack stack = CreatedItemData.create(type, packet.pixels, rarity, UUID.randomUUID());
-            if (!player.getInventory().add(stack)) {
-                player.drop(stack, false);
-            }
-            player.displayClientMessage(
-                    Component.translatable("message.create_itens.created", type.getDisplayName(), rarity),
-                    true
+            RarityWheel.Roll roll = RarityWheel.roll(player.getRandom());
+            CreationManager.put(player, type, packet.pixels, roll.rarity());
+            ModNetwork.CHANNEL.send(
+                    PacketDistributor.PLAYER.with(() -> player),
+                    new CreationRollPacket(roll.color().getId(), roll.rarity())
             );
         });
         context.setPacketHandled(true);

@@ -64,7 +64,7 @@ public class CreatedHoeItem extends HoeItem {
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        CreatedItemData.hurtEnemy(stack, target);
+        CreatedItemData.hurtEnemy(stack, target, attacker);
         return super.hurtEnemy(stack, target, attacker);
     }
 
